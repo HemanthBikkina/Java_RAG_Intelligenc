@@ -1,0 +1,17 @@
+JAVA AND SPRING AI KNOWLEDGE BASE
+
+Java is a general-purpose, object-oriented programming language commonly used for backend services, enterprise applications, Android applications, and distributed systems.
+
+Spring Boot simplifies the creation of stand-alone Spring applications. It provides auto-configuration, embedded servers, externalized configuration, and production-oriented features.
+
+Spring AI is an application framework that provides abstractions and integrations for AI capabilities in Spring applications. It supports chat models, embedding models, vector stores, prompt templates, document processing, and retrieval-augmented generation patterns.
+
+A chat model accepts conversational input and generates a response. An embedding model converts text into a vector. These are different tasks and usually require different model endpoints.
+
+A vector store persists or indexes embedding vectors with associated documents and metadata. Similarity search compares a query vector with stored vectors and returns the most relevant documents.
+
+In this seminar project, Spring Boot exposes REST endpoints. Spring AI connects to Google Gemini for chat and embedding operations. A simple in-memory vector store is used for the demonstration so that the project can run without a separately installed database.
+
+The demo supports PDF, DOCX, TXT, and Markdown text extraction. It uses PDFBox for PDF files and Apache POI for DOCX files. A simple overlapping character-based chunker splits the extracted text into chunks. Each chunk is embedded and indexed.
+
+The in-memory store is suitable for learning and a short classroom demonstration. It is not persistent and is not a production database. A production deployment should use a persistent vector store such as PostgreSQL with the pgvector extension, Qdrant, or another supported vector database.

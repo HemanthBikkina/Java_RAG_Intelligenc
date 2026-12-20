@@ -1,0 +1,33 @@
+JAVA RAG INTELLIGENCE - PACKAGE CONTENTS
+
+1. Java source code:
+   - Spring Boot application
+   - REST controller and exception handling
+   - Document extraction for PDF/DOCX/TXT/MD
+   - Character-based overlapping chunker
+   - Spring AI embedding + vector retrieval + Gemini chat orchestration
+
+2. Runtime:
+   - pom.xml
+   - application.yml
+   - .env.example
+   - Windows scripts
+   - Static browser UI
+
+3. Demo assets:
+   - Sample knowledge documents
+   - Postman collection
+
+4. Seminar assets:
+   - PowerPoint presentation
+   - Speaker script
+   - Abstract
+   - Architecture explanation
+   - Viva questions
+   - Demo checklist
+   - PDF quick guide
+
+5. Important:
+   - No Gemini API key is included.
+   - Default vector store is in-memory and clears on restart.
+   - Test Maven build and live Gemini calls before presenting.

@@ -1,0 +1,71 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: java-rag-intelligence
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/java_rag}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:50MB}
+      max-request-size: ${MAX_REQUEST_SIZE:50MB}
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 3072
+        distance-type: COSINE_DISTANCE
+        # 3072-dimensional embeddings exceed pgvector's HNSW/IVFFlat vector limits.
+        # Keep exact search here unless using a compatible reduced-dimension model.
+        index-type: NONE
+        max-document-batch-size: 100
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: ${GEMINI_CHAT_MODEL:gemini-2.0-flash}
+          temperature: 0.2
+          max-output-tokens: 2500
+        embedding:
+          api-key: ${GEMINI_API_KEY}
+          text:
+            model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+            auto-truncate: true
+
+rag:
+  upload:
+    max-file-size-mb: ${RAG_MAX_FILE_SIZE_MB:50}
+  storage:
+    persistence-enabled: true
+    store-path: data/vector_store.json
+    manifest-path: data/documents_manifest.json
+  retrieval:
+    top-k: 4
+    min-similarity-score: 0.35
+    hybrid-search-enabled: true
+    dense-weight: 0.70
+  chunking:
+    chunk-size: ${RAG_CHUNK_SIZE:3000}
+    overlap: ${RAG_CHUNK_OVERLAP:300}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    org.springframework.ai: INFO
+    com.hemanth.rag: INFO

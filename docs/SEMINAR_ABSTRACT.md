@@ -1,0 +1,5 @@
+# Abstract
+
+Retrieval-Augmented Generation (RAG) combines semantic information retrieval with large language model generation. This project presents a Java-based document question-answering system built with Spring Boot, Spring AI and Google's Gemini API. The application accepts PDF, DOCX, TXT and Markdown documents, extracts their text, divides the content into overlapping chunks, generates vector embeddings and indexes the chunks in a vector store. When a user submits a question, the system retrieves semantically relevant chunks and supplies them as context to Gemini, which generates a grounded response with source excerpts. The project demonstrates how Java can be used to develop an end-to-end generative AI application while retaining familiar enterprise software engineering practices. The current seminar implementation uses an in-memory vector store for easy setup; persistent vector storage, OCR, access control and retrieval evaluation are identified as production extensions.
+
+**Keywords:** Retrieval-Augmented Generation, RAG, Java, Spring Boot, Spring AI, Gemini, Embeddings, Vector Search, Semantic Retrieval.

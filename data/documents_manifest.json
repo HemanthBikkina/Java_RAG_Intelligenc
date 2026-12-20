@@ -1,0 +1,98 @@
+{
+  "23A81A6173_BIKKINA HEMANTH.pdf" : {
+    "fileName" : "23A81A6173_BIKKINA HEMANTH.pdf",
+    "fileType" : "PDF",
+    "fileSizeBytes" : 91318,
+    "characterCount" : 3599,
+    "chunkCount" : 5,
+    "pageCount" : 1,
+    "uploadedAt" : "2026-11-02T14:09:55.740397Z",
+    "contentHash" : "ce49f52ac305a35babac893c5acd11871ef6372c206785b7eea3829ce6c93aa9",
+    "savedChunks" : [ {
+      "chunkId" : "e7a73020-6a4a-4587-ae76-9a32696dd600",
+      "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+      "chunkNumber" : 1,
+      "pageNumber" : 1,
+      "section" : "BIKKINA HEMANTH",
+      "rawText" : "BIKKINA HEMANTH\nbikkinahemanth2005@gmail.com — +91-6302916904 — LinkedIn — GitHub\nSUMMARY\nJava-focused B.Tech Artificial Intelligence & Machine Learning undergraduate with strong foundations in Data Struc-\ntures, Algorithms, Object-Oriented Programming, backend development, and machine learning. Experienced in devel-\noping REST APIs using Core Java, Spring Boot, Spring Security, JWT, JPA/Hibernate, JDBC, and MySQL. Built\nAI-driven applications using Weka and Reinforcement Learning. Solved 400+ DSA problems and seeking Backend\nSoftware Engineering opportunities.",
+      "enrichedText" : "[Document: 23A81A6173_BIKKINA HEMANTH.pdf | Section: BIKKINA HEMANTH | Page: 1]\nBIKKINA HEMANTH\nbikkinahemanth2005@gmail.com — +91-6302916904 — LinkedIn — GitHub\nSUMMARY\nJava-focused B.Tech Artificial Intelligence & Machine Learning undergraduate with strong foundations in Data Struc-\ntures, Algorithms, Object-Oriented Programming, backend development, and machine learning. Experienced in devel-\noping REST APIs using Core Java, Spring Boot, Spring Security, JWT, JPA/Hibernate, JDBC, and MySQL. Built\nAI-driven applications using Weka and Reinforcement Learning. Solved 400+ DSA problems and seeking Backend\nSoftware Engineering opportunities.",
+      "metadata" : {
+        "chunkNumber" : 1,
+        "pageNumber" : 1,
+        "rawText" : "BIKKINA HEMANTH\nbikkinahemanth2005@gmail.com — +91-6302916904 — LinkedIn — GitHub\nSUMMARY\nJava-focused B.Tech Artificial Intelligence & Machine Learning undergraduate with strong foundations in Data Struc-\ntures, Algorithms, Object-Oriented Programming, backend development, and machine learning. Experienced in devel-\noping REST APIs using Core Java, Spring Boot, Spring Security, JWT, JPA/Hibernate, JDBC, and MySQL. Built\nAI-driven applications using Weka and Reinforcement Learning. Solved 400+ DSA problems and seeking Backend\nSoftware Engineering opportunities.",
+        "totalChunks" : 5,
+        "section" : "BIKKINA HEMANTH",
+        "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+        "chunkId" : "e7a73020-6a4a-4587-ae76-9a32696dd600"
+      }
+    }, {
+      "chunkId" : "60d322f0-4262-421f-b966-7749c02cb7d0",
+      "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+      "chunkNumber" : 2,
+      "pageNumber" : 1,
+      "section" : "BIKKINA HEMANTH",
+      "rawText" : "Built\nAI-driven applications using Weka and Reinforcement Learning. Solved 400+ DSA problems and seeking Backend\nSoftware Engineering opportunities.\nEDUCATION\nB.Tech in Artificial Intelligence & Machine Learning Expected 2027\nSri Vasavi Engineering College, Andhra Pradesh CGPA: 8.06/10\nIntermediate in M.P.C IPE: 849/1000\nSri Chaitanya Junior College, Andhra Pradesh\nBoard of Secondary Education, Andhra Pradesh Marks: 588/600\nIndian Public School, Andhra Pradesh\nTECHNICAL SKILLS\nLanguages: Java, SQL, C\nBackend: Core Java, JDBC, Spring Boot, Spring Security, JWT Authentication, REST APIs, Spring Data JPA,\nHibernate, Layered Architecture\nMachine Learning: Weka, Decision Trees, Random Forest, SVM, Ensemble Learning, Reinforcement Learning, Con-\ntextual Multi-Armed Bandit\nDatabase: MySQL, Schema Design, Transactions, Normalization, Joins, Indexing, ACID\nCore Concepts: OOP, Data Structures & Algorithms, DBMS, Machine Learning, API Integration, Exception Han-\ndling, System Design",
+      "enrichedText" : "[Document: 23A81A6173_BIKKINA HEMANTH.pdf | Section: BIKKINA HEMANTH | Page: 1]\nBuilt\nAI-driven applications using Weka and Reinforcement Learning. Solved 400+ DSA problems and seeking Backend\nSoftware Engineering opportunities.\nEDUCATION\nB.Tech in Artificial Intelligence & Machine Learning Expected 2027\nSri Vasavi Engineering College, Andhra Pradesh CGPA: 8.06/10\nIntermediate in M.P.C IPE: 849/1000\nSri Chaitanya Junior College, Andhra Pradesh\nBoard of Secondary Education, Andhra Pradesh Marks: 588/600\nIndian Public School, Andhra Pradesh\nTECHNICAL SKILLS\nLanguages: Java, SQL, C\nBackend: Core Java, JDBC, Spring Boot, Spring Security, JWT Authentication, REST APIs, Spring Data JPA,\nHibernate, Layered Architecture\nMachine Learning: Weka, Decision Trees, Random Forest, SVM, Ensemble Learning, Reinforcement Learning, Con-\ntextual Multi-Armed Bandit\nDatabase: MySQL, Schema Design, Transactions, Normalization, Joins, Indexing, ACID\nCore Concepts: OOP, Data Structures & Algorithms, DBMS, Machine Learning, API Integration, Exception Han-\ndling, System Design",
+      "metadata" : {
+        "chunkNumber" : 2,
+        "pageNumber" : 1,
+        "rawText" : "Built\nAI-driven applications using Weka and Reinforcement Learning. Solved 400+ DSA problems and seeking Backend\nSoftware Engineering opportunities.\nEDUCATION\nB.Tech in Artificial Intelligence & Machine Learning Expected 2027\nSri Vasavi Engineering College, Andhra Pradesh CGPA: 8.06/10\nIntermediate in M.P.C IPE: 849/1000\nSri Chaitanya Junior College, Andhra Pradesh\nBoard of Secondary Education, Andhra Pradesh Marks: 588/600\nIndian Public School, Andhra Pradesh\nTECHNICAL SKILLS\nLanguages: Java, SQL, C\nBackend: Core Java, JDBC, Spring Boot, Spring Security, JWT Authentication, REST APIs, Spring Data JPA,\nHibernate, Layered Architecture\nMachine Learning: Weka, Decision Trees, Random Forest, SVM, Ensemble Learning, Reinforcement Learning, Con-\ntextual Multi-Armed Bandit\nDatabase: MySQL, Schema Design, Transactions, Normalization, Joins, Indexing, ACID\nCore Concepts: OOP, Data Structures & Algorithms, DBMS, Machine Learning, API Integration, Exception Han-\ndling, System Design",
+        "totalChunks" : 5,
+        "section" : "BIKKINA HEMANTH",
+        "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+        "chunkId" : "60d322f0-4262-421f-b966-7749c02cb7d0"
+      }
+    }, {
+      "chunkId" : "f9f41068-d2e3-4a49-b432-845ba02da337",
+      "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+      "chunkNumber" : 3,
+      "pageNumber" : 1,
+      "section" : "BIKKINA HEMANTH",
+      "rawText" : "Joins, Indexing, ACID\nCore Concepts: OOP, Data Structures & Algorithms, DBMS, Machine Learning, API Integration, Exception Han-\ndling, System Design\nTools: Git, GitHub, Maven, Postman, Render, Swagger/OpenAPI, IntelliJ IDEA\nPROJECTS\nTaskFlow Backend Java, Spring Boot, Spring Security, JWT, JPA/Hibernate, MySQL\nGitHub Repository\n• Developed a Spring Boot backend for task management with user registration, login, JWT authentication, and task\nCRUD REST APIs.\n• Implemented Spring Security with stateless JWT-based authorization and BCrypt password hashing for protected\nAPI access.\n• Designed a layered architecture using Controller, Service, Repository, DTO, and Security layers with Spring Data\nJPA and Hibernate.\n• Implemented request validation, exception handling, MySQL persistence, and Swagger/OpenAPI API documenta-\ntion.",
+      "enrichedText" : "[Document: 23A81A6173_BIKKINA HEMANTH.pdf | Section: BIKKINA HEMANTH | Page: 1]\nJoins, Indexing, ACID\nCore Concepts: OOP, Data Structures & Algorithms, DBMS, Machine Learning, API Integration, Exception Han-\ndling, System Design\nTools: Git, GitHub, Maven, Postman, Render, Swagger/OpenAPI, IntelliJ IDEA\nPROJECTS\nTaskFlow Backend Java, Spring Boot, Spring Security, JWT, JPA/Hibernate, MySQL\nGitHub Repository\n• Developed a Spring Boot backend for task management with user registration, login, JWT authentication, and task\nCRUD REST APIs.\n• Implemented Spring Security with stateless JWT-based authorization and BCrypt password hashing for protected\nAPI access.\n• Designed a layered architecture using Controller, Service, Repository, DTO, and Security layers with Spring Data\nJPA and Hibernate.\n• Implemented request validation, exception handling, MySQL persistence, and Swagger/OpenAPI API documenta-\ntion.",
+      "metadata" : {
+        "chunkNumber" : 3,
+        "pageNumber" : 1,
+        "rawText" : "Joins, Indexing, ACID\nCore Concepts: OOP, Data Structures & Algorithms, DBMS, Machine Learning, API Integration, Exception Han-\ndling, System Design\nTools: Git, GitHub, Maven, Postman, Render, Swagger/OpenAPI, IntelliJ IDEA\nPROJECTS\nTaskFlow Backend Java, Spring Boot, Spring Security, JWT, JPA/Hibernate, MySQL\nGitHub Repository\n• Developed a Spring Boot backend for task management with user registration, login, JWT authentication, and task\nCRUD REST APIs.\n• Implemented Spring Security with stateless JWT-based authorization and BCrypt password hashing for protected\nAPI access.\n• Designed a layered architecture using Controller, Service, Repository, DTO, and Security layers with Spring Data\nJPA and Hibernate.\n• Implemented request validation, exception handling, MySQL persistence, and Swagger/OpenAPI API documenta-\ntion.",
+        "totalChunks" : 5,
+        "section" : "BIKKINA HEMANTH",
+        "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+        "chunkId" : "f9f41068-d2e3-4a49-b432-845ba02da337"
+      }
+    }, {
+      "chunkId" : "b114034c-afe6-4c00-a084-fe76a0387227",
+      "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+      "chunkNumber" : 4,
+      "pageNumber" : 1,
+      "section" : "BIKKINA HEMANTH",
+      "rawText" : "with Spring Data\nJPA and Hibernate.\n• Implemented request validation, exception handling, MySQL persistence, and Swagger/OpenAPI API documenta-\ntion.\nAdaptive Decision Intelligence System (ADIS) Java, Spring Boot, Weka, Reinforcement Learning, MySQL\nGitHub Repository\n• Developed an AI-driven academic risk prediction platform using Spring Boot and Weka to evaluate student perfor-\nmance and generate real-time risk predictions.\n• Implemented J48 Decision Tree, Random Forest, SMO/SVM, and soft-voting ensemble models with 10-fold cross-\nvalidation and regularization.\n• Integrated a Contextual Multi-Armed Bandit using UCB1 and ϵ-Greedy strategies to dynamically select classification\nmodels based on prediction performance.\n• Built automated decision and intervention logic with LOW, MEDIUM, HIGH, and DROPOUT risk categories,\nconfidence-based ABSTAIN handling, feedback-driven rewards, performance tracking, and concept-drift detection.",
+      "enrichedText" : "[Document: 23A81A6173_BIKKINA HEMANTH.pdf | Section: BIKKINA HEMANTH | Page: 1]\nwith Spring Data\nJPA and Hibernate.\n• Implemented request validation, exception handling, MySQL persistence, and Swagger/OpenAPI API documenta-\ntion.\nAdaptive Decision Intelligence System (ADIS) Java, Spring Boot, Weka, Reinforcement Learning, MySQL\nGitHub Repository\n• Developed an AI-driven academic risk prediction platform using Spring Boot and Weka to evaluate student perfor-\nmance and generate real-time risk predictions.\n• Implemented J48 Decision Tree, Random Forest, SMO/SVM, and soft-voting ensemble models with 10-fold cross-\nvalidation and regularization.\n• Integrated a Contextual Multi-Armed Bandit using UCB1 and ϵ-Greedy strategies to dynamically select classification\nmodels based on prediction performance.\n• Built automated decision and intervention logic with LOW, MEDIUM, HIGH, and DROPOUT risk categories,\nconfidence-based ABSTAIN handling, feedback-driven rewards, performance tracking, and concept-drift detection.",
+      "metadata" : {
+        "chunkNumber" : 4,
+        "pageNumber" : 1,
+        "rawText" : "with Spring Data\nJPA and Hibernate.\n• Implemented request validation, exception handling, MySQL persistence, and Swagger/OpenAPI API documenta-\ntion.\nAdaptive Decision Intelligence System (ADIS) Java, Spring Boot, Weka, Reinforcement Learning, MySQL\nGitHub Repository\n• Developed an AI-driven academic risk prediction platform using Spring Boot and Weka to evaluate student perfor-\nmance and generate real-time risk predictions.\n• Implemented J48 Decision Tree, Random Forest, SMO/SVM, and soft-voting ensemble models with 10-fold cross-\nvalidation and regularization.\n• Integrated a Contextual Multi-Armed Bandit using UCB1 and ϵ-Greedy strategies to dynamically select classification\nmodels based on prediction performance.\n• Built automated decision and intervention logic with LOW, MEDIUM, HIGH, and DROPOUT risk categories,\nconfidence-based ABSTAIN handling, feedback-driven rewards, performance tracking, and concept-drift detection.",
+        "totalChunks" : 5,
+        "section" : "BIKKINA HEMANTH",
+        "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+        "chunkId" : "b114034c-afe6-4c00-a084-fe76a0387227"
+      }
+    }, {
+      "chunkId" : "ef5dcf50-e26b-490f-93ea-ee9471ad3b2f",
+      "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+      "chunkNumber" : 5,
+      "pageNumber" : 1,
+      "section" : "BIKKINA HEMANTH",
+      "rawText" : "HIGH, and DROPOUT risk categories,\nconfidence-based ABSTAIN handling, feedback-driven rewards, performance tracking, and concept-drift detection.\nBank Management System Java, JDBC, MySQL\nGitHub Repository\n• Developed a banking application using Core Java and JDBC supporting user authentication, account operations,\nfund transfers, and transaction history.\n• Designed and integrated a MySQL database for persistent storage of banking and transaction data with structured\nrelational tables.\n• Applied object-oriented programming and layered design principles to separate application logic, service operations,\nand database access.\nACHIEVEMENTS\n• Solved 400+ Data Structures and Algorithms problems across LeetCode, GeeksforGeeks, and HackerRank.\n• Published a technical article on Hadoop Cluster Deployment, explaining distributed computing concepts and cluster\nsetup.",
+      "enrichedText" : "[Document: 23A81A6173_BIKKINA HEMANTH.pdf | Section: BIKKINA HEMANTH | Page: 1]\nHIGH, and DROPOUT risk categories,\nconfidence-based ABSTAIN handling, feedback-driven rewards, performance tracking, and concept-drift detection.\nBank Management System Java, JDBC, MySQL\nGitHub Repository\n• Developed a banking application using Core Java and JDBC supporting user authentication, account operations,\nfund transfers, and transaction history.\n• Designed and integrated a MySQL database for persistent storage of banking and transaction data with structured\nrelational tables.\n• Applied object-oriented programming and layered design principles to separate application logic, service operations,\nand database access.\nACHIEVEMENTS\n• Solved 400+ Data Structures and Algorithms problems across LeetCode, GeeksforGeeks, and HackerRank.\n• Published a technical article on Hadoop Cluster Deployment, explaining distributed computing concepts and cluster\nsetup.",
+      "metadata" : {
+        "chunkNumber" : 5,
+        "pageNumber" : 1,
+        "rawText" : "HIGH, and DROPOUT risk categories,\nconfidence-based ABSTAIN handling, feedback-driven rewards, performance tracking, and concept-drift detection.\nBank Management System Java, JDBC, MySQL\nGitHub Repository\n• Developed a banking application using Core Java and JDBC supporting user authentication, account operations,\nfund transfers, and transaction history.\n• Designed and integrated a MySQL database for persistent storage of banking and transaction data with structured\nrelational tables.\n• Applied object-oriented programming and layered design principles to separate application logic, service operations,\nand database access.\nACHIEVEMENTS\n• Solved 400+ Data Structures and Algorithms problems across LeetCode, GeeksforGeeks, and HackerRank.\n• Published a technical article on Hadoop Cluster Deployment, explaining distributed computing concepts and cluster\nsetup.",
+        "totalChunks" : 5,
+        "section" : "BIKKINA HEMANTH",
+        "source" : "23A81A6173_BIKKINA HEMANTH.pdf",
+        "chunkId" : "ef5dcf50-e26b-490f-93ea-ee9471ad3b2f"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,35 @@
+RETRIEVAL-AUGMENTED GENERATION (RAG)
+
+Retrieval-augmented generation is an architecture that combines information retrieval with a generative language model. Instead of relying only on knowledge stored in model parameters, a RAG system retrieves relevant information from an external knowledge source and includes that information in the prompt sent to the language model.
+
+A typical RAG workflow has two major stages: indexing and querying.
+
+INDEXING STAGE
+1. Collect source documents such as PDF, DOCX, text files, manuals, or internal knowledge articles.
+2. Extract readable text from each source.
+3. Split long text into smaller chunks. Chunking makes retrieval more precise and keeps context within model limits.
+4. Generate an embedding for each chunk. An embedding is a numerical vector representing semantic information.
+5. Store each vector with the original text and metadata in a vector database.
+
+QUERY STAGE
+1. A user submits a natural-language question.
+2. The same embedding model converts the question into a vector.
+3. A similarity search finds chunks whose vectors are close to the query vector.
+4. The application builds a prompt containing the question and retrieved chunks.
+5. A generative language model writes an answer grounded in the supplied context.
+6. The application returns the answer and source references.
+
+WHY RAG?
+RAG can make answers more relevant to private or frequently changing documents without retraining the base language model. It can also provide source references so users can inspect the material used to prepare an answer.
+
+LIMITATIONS
+RAG does not guarantee correctness. Poor extraction, unsuitable chunk sizes, weak embeddings, irrelevant retrieval, stale documents, or ambiguous prompts can reduce answer quality. The language model may still produce unsupported claims. Evaluation, access control, source tracking, and human review are important in production.
+
+KEY TERMS
+Document: An original knowledge source.
+Chunk: A smaller text segment created from a document.
+Embedding: A dense numerical representation of text meaning.
+Vector store: A system that stores embeddings and performs similarity search.
+Retriever: The component that selects relevant chunks for a query.
+Prompt: The instructions and context sent to a generative model.
+Grounding: Constraining an answer to evidence available in retrieved context.

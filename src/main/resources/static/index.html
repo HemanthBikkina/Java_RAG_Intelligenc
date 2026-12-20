@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Java RAG Intelligence Studio — Enterprise Hybrid RAG</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent: #818cf8;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14.5px;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 .badge {
+      background: rgba(56,189,248,0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56,189,248,0.3);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    header p { margin: 0; color: var(--text-muted); font-size: 13.5px; }
+    .status-pill {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+    .status-pill b { color: var(--text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+    @media(max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Upload zone */
+    .dropzone {
+      border: 2px dashed #475569;
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      background: rgba(15,23,42,0.4);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: rgba(56,189,248,0.06);
+    }
+    .dropzone input { display: none; }
+    .dropzone svg { width: 34px; height: 34px; fill: var(--primary); margin-bottom: 8px; }
+    .dropzone p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .dropzone b { color: var(--primary); }
+
+    /* Button styles */
+    button {
+      background: var(--primary);
+      color: #04101e;
+      border: 0;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 8px;
+      padding: 10px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s, transform 0.1s;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #475569; }
+    .btn-danger {
+      background: rgba(248,113,113,0.15);
+      color: var(--danger);
+      border: 1px solid rgba(248,113,113,0.3);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .btn-danger:hover { background: rgba(248,113,113,0.25); }
+
+    /* Document Library list */
+    .doc-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .doc-item {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s;
+    }
+    .doc-item:hover { border-color: #475569; }
+    .doc-meta { display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
+    .doc-title {
+      font-weight: 600;
+      font-size: 13.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 230px;
+      color: #f1f5f9;
+    }
+    .doc-sub { font-size: 11.5px; color: var(--text-muted); display: flex; gap: 8px; align-items: center; }
+    .type-tag {
+      background: rgba(129,140,248,0.18);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 10.5px;
+    }
+
+    /* Tuning panel */
+    .tuning-box {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .tuning-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    @media(max-width: 600px) {
+      .tuning-row { grid-template-columns: 1fr; }
+    }
+    .tuning-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .tuning-item label span { color: var(--primary); font-weight: 600; }
+    input[type=range] {
+      width: 100%;
+      height: 5px;
+      background: #334155;
+      border-radius: 5px;
+      outline: none;
+      accent-color: var(--primary);
+    }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover {
+      background: rgba(56,189,248,0.1);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Query input */
+    textarea {
+      width: 100%;
+      min-height: 95px;
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 14px;
+      font-family: inherit;
+      font-size: 14.5px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+
+    /* Observability metrics bar */
+    .metrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(15,23,42,0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      align-items: center;
+    }
+    .metric-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .metric-badge b { color: var(--text); font-weight: 600; }
+    .score-badge {
+      background: rgba(52,211,153,0.15);
+      color: var(--success);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    /* Answer box */
+    .answer-box {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+      line-height: 1.65;
+      font-size: 14.5px;
+      color: #e2e8f0;
+    }
+    .answer-box h3 { margin-top: 0; font-size: 16px; color: var(--primary); }
+    .answer-box pre {
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      border: 1px solid #334155;
+    }
+    .answer-box code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .citation-tag {
+      background: rgba(56,189,248,0.2);
+      color: var(--primary);
+      border: 1px solid rgba(56,189,248,0.4);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0 2px;
+      transition: all 0.15s;
+    }
+    .citation-tag:hover {
+      background: var(--primary);
+      color: #04101e;
+    }
+
+    /* Sources list */
+    .sources-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .source-card {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: all 0.2s;
+    }
+    .source-card.highlight {
+      border-color: var(--primary);
+      box-shadow: 0 0 16px rgba(56,189,248,0.25);
+    }
+    .source-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .source-title {
+      font-weight: 600;
+      font-size: 13px;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .source-badge {
+      background: #334155;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .source-excerpt {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.55;
+      background: rgba(255,255,255,0.02);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .alert-success { background: rgba(52,211,153,0.15); color: var(--success); border: 1px solid rgba(52,211,153,0.3); }
+    .alert-danger { background: rgba(248,113,113,0.15); color: var(--danger); border: 1px solid rgba(248,113,113,0.3); }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>
+        Java RAG Intelligence Studio
+        <span class="badge">pgvector + BM25</span>
+      </h1>
+      <p>Dense Vector Similarity (PostgreSQL HNSW) + Lexical BM25 · Contextual Chunking · Grounded Gemini Answering</p>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot"></span>
+      <span><b id="docCount">0</b> docs</span>
+      <span>·</span>
+      <span><b id="chunkCount">0</b> chunks</span>
+      <span>·</span>
+      <span id="storeStatus">PostgreSQL pgvector</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT COLUMN: Knowledge Ingestion & Document Hub -->
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <section class="card">
+        <h2>
+          <span>1. Knowledge Ingestion</span>
+        </h2>
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+          <p><b>Click to browse</b> or drag & drop files here</p>
+          <p style="margin-top:4px; font-size:11.5px;">Supported: PDF, DOCX, TXT, MD, CSV, JSON (Max 50 MB)</p>
+          <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md,.csv,.tsv,.json" onchange="handleFileSelected(this.files[0])">
+        </div>
+        <div id="selectedFileInfo" style="margin-top:12px; display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+            <span id="selectedFileName" style="font-weight:600; color:#38bdf8;"></span>
+            <span id="selectedFileSize" style="color:#94a3b8;"></span>
+          </div>
+          <button id="uploadBtn" onclick="uploadDocument()" style="width:100%; margin-top:10px;">
+            Embed & Index Document
+          </button>
+        </div>
+        <div id="uploadFeedback"></div>
+      </section>
+
+      <!-- Document Library Card -->
+      <section class="card" style="flex:1;">
+        <h2>
+          <span>Indexed Knowledge Base</span>
+          <button class="btn-danger" onclick="confirmClearAll()" title="Clear all indexed documents">Clear All</button>
+        </h2>
+        <div class="doc-list" id="docList">
+          <p style="color:var(--text-muted); font-size:13px; text-align:center; margin:20px 0;">
+            No documents indexed yet. Upload a file above.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: RAG Studio & Querying -->
+    <div style="display:flex; flex-direction:column; gap:18px;">
+      <section class="card">
+        <h2>
+          <span>2. Grounded Q&A Studio</span>
+        </h2>
+
+        <!-- Tuning drawer -->
+        <div class="tuning-box">
+          <div class="tuning-row">
+            <div class="tuning-item">
+              <label>Top-K Retrieval <span id="topKVal">4</span></label>
+              <input type="range" id="topKSlider" min="1" max="8" value="4" oninput="document.getElementById('topKVal').innerText=this.value">
+            </div>
+            <div class="tuning-item">
+              <label>Min Score <span id="minScoreVal">35%</span></label>
+              <input type="range" id="minScoreSlider" min="0" max="80" value="35" oninput="document.getElementById('minScoreVal').innerText=this.value+'%'">
+            </div>
+            <div class="tuning-item">
+              <label>Dense / Sparse Weight <span id="hybridVal">70/30</span></label>
+              <input type="range" id="hybridSlider" min="0" max="100" value="70" oninput="updateHybridLabel(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample question chips -->
+        <div class="chips">
+          <span class="chip" onclick="applySample('What are the two major stages of a RAG workflow?')">Stages of RAG</span>
+          <span class="chip" onclick="applySample('Explain the indexing stage of RAG.')">Indexing Steps</span>
+          <span class="chip" onclick="applySample('Why is an in-memory vector store not suitable for production?')">Production Limitations</span>
+          <span class="chip" onclick="applySample('How does Reciprocal Rank Fusion combine vector and lexical search?')">Hybrid Search / RRF</span>
+        </div>
+
+        <textarea id="questionInput" placeholder="Ask anything grounded in your uploaded documents... (Ctrl+Enter to ask)" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter')askQuestion()"></textarea>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+          <span style="font-size:12px; color:var(--text-muted);">Press <kbd style="background:#334155; padding:2px 5px; border-radius:3px;">Ctrl</kbd> + <kbd style="background:#334155; padding:2px 5px; border-radius:3px;">Enter</kbd> to search</span>
+          <button id="askBtn" onclick="askQuestion()">
+            <span>Ask Gemini</span>
+            <svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+
+        <!-- Observability Metrics -->
+        <div class="metrics-bar" id="metricsBar" style="display:none;">
+          <div class="metric-badge">Total: <b id="mTotal">0 ms</b></div>
+          <span>·</span>
+          <div class="metric-badge">Retrieval: <b id="mRetrieval">0 ms</b></div>
+          <span>·</span>
+          <div class="metric-badge">Generation: <b id="mGen">0 ms</b></div>
+          <span>·</span>
+          <div class="metric-badge">Chunks: <b id="mChunks">0</b></div>
+          <span>·</span>
+          <div class="metric-badge">Top Match: <span class="score-badge" id="mScore">0%</span></div>
+        </div>
+
+        <!-- Answer Box -->
+        <div class="answer-box" id="answerCard" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid #334155; padding-bottom:8px;">
+            <h3 style="margin:0;">Grounded Answer</h3>
+            <span style="font-size:11.5px; color:var(--text-muted);">Grounded via Google Gemini</span>
+          </div>
+          <div id="answerContent"></div>
+        </div>
+
+        <!-- Sources Inspector -->
+        <div id="sourcesContainer" style="display:none; margin-top:18px;">
+          <h2 style="font-size:15px; margin-bottom:10px;">
+            <span>Retrieved Evidence & Passages</span>
+            <span style="font-size:12px; color:var(--text-muted);" id="sourceCountBadge">0 passages</span>
+          </h2>
+          <div class="sources-list" id="sourcesList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    Java RAG Intelligence · Built with Spring Boot 4, Spring AI 2.0.2, PostgreSQL pgvector & Google Gemini · Enterprise Reciprocal Rank Fusion
+  </footer>
+</div>
+
+<script>
+let selectedFile = null;
+
+// Initialize on page load
+window.addEventListener('DOMContentLoaded', () => {
+  loadDocumentList();
+  setupDragAndDrop();
+});
+
+function setupDragAndDrop() {
+  const dropzone = document.getElementById('dropzone');
+  ['dragenter', 'dragover'].forEach(name => {
+    dropzone.addEventListener(name, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); }, false);
+  });
+  ['dragleave', 'drop'].forEach(name => {
+    dropzone.addEventListener(name, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); }, false);
+  });
+  dropzone.addEventListener('drop', (e) => {
+    const dt = e.dataTransfer;
+    if (dt && dt.files && dt.files.length) {
+      handleFileSelected(dt.files[0]);
+    }
+  });
+}
+
+function handleFileSelected(file) {
+  if (!file) return;
+  selectedFile = file;
+  document.getElementById('selectedFileName').innerText = file.name;
+  document.getElementById('selectedFileSize').innerText = (file.size / 1024).toFixed(1) + ' KB';
+  document.getElementById('selectedFileInfo').style.display = 'block';
+  document.getElementById('uploadFeedback').innerHTML = '';
+}
+
+function updateHybridLabel(val) {
+  const dense = parseInt(val, 10);
+  const sparse = 100 - dense;
+  document.getElementById('hybridVal').innerText = `${dense}/${sparse}`;
+}
+
+function applySample(text) {
+  const input = document.getElementById('questionInput');
+  input.value = text;
+  input.focus();
+}
+
+async function loadDocumentList() {
+  try {
+    const res = await fetch('/api/documents?_t=' + Date.now(), {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' }
+    });
+    const docs = await res.json();
+    const container = document.getElementById('docList');
+    
+    let totalChunks = 0;
+    if (!docs || !Array.isArray(docs) || docs.length === 0) {
+      container.innerHTML = '<p style="color:var(--text-muted); font-size:13px; text-align:center; margin:20px 0;">No documents indexed yet. Upload a file above.</p>';
+      document.getElementById('docCount').innerText = '0';
+      document.getElementById('chunkCount').innerText = '0';
+      return;
+    }
+
+    container.innerHTML = docs.map(doc => {
+      totalChunks += doc.chunkCount;
+      const sizeStr = (doc.fileSizeBytes / 1024).toFixed(1) + ' KB';
+      const pages = doc.pageCount > 1 ? ` · ${doc.pageCount} pages` : '';
+      return `
+        <div class="doc-item">
+          <div class="doc-meta">
+            <div class="doc-title" title="${escapeHtml(doc.fileName)}">${escapeHtml(doc.fileName)}</div>
+            <div class="doc-sub">
+              <span class="type-tag">${escapeHtml(doc.fileType)}</span>
+              <span>${sizeStr}</span>
+              <span>·</span>
+              <span>${doc.chunkCount} chunks${pages}</span>
+            </div>
+          </div>
+          <button class="btn-danger" onclick="deleteDocument('${escapeJsString(doc.fileName)}')" title="Delete document">
+            ✕
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('docCount').innerText = docs.length;
+    document.getElementById('chunkCount').innerText = totalChunks;
+  } catch (e) {
+    console.error('Failed to load document list', e);
+  }
+}
+
+async function uploadDocument() {
+  if (!selectedFile) return;
+  const btn = document.getElementById('uploadBtn');
+  const feedback = document.getElementById('uploadFeedback');
+  btn.disabled = true;
+  btn.innerText = 'Extracting, Chunking & Embedding...';
+  feedback.innerHTML = '';
+
+  const form = new FormData();
+  form.append('file', selectedFile);
+
+  try {
+    const res = await fetch('/api/documents', { method: 'POST', body: form });
+    const data = await res.json();
+    if (res.ok) {
+      feedback.innerHTML = `
+        <div class="alert alert-success">
+          ✓ <b>${escapeHtml(data.fileName)}</b> successfully indexed (${data.chunksIndexed} chunks, ${data.pageCount || 1} page(s)).
+        </div>
+      `;
+      selectedFile = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('selectedFileInfo').style.display = 'none';
+      await loadDocumentList();
+    } else {
+      feedback.innerHTML = `<div class="alert alert-danger">Upload failed: ${escapeHtml(data.error || data.message || 'Unknown error')}</div>`;
+    }
+  } catch (e) {
+    feedback.innerHTML = `<div class="alert alert-danger">Upload failed: ${escapeHtml(e.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'Embed & Index Document';
+  }
+}
+
+async function deleteDocument(fileName) {
+  if (!confirm(`Delete "${fileName}" and all associated vectors?`)) return;
+  try {
+    const res = await fetch(`/api/documents/${encodeURIComponent(fileName)}`, { method: 'DELETE' });
+    if (res.ok) {
+      await loadDocumentList();
+    } else {
+      alert('Failed to delete document');
+    }
+  } catch (e) {
+    alert('Error: ' + e.message);
+  }
+}
+
+async function confirmClearAll() {
+  if (!confirm('Are you sure you want to delete ALL indexed documents and vectors?')) return;
+  try {
+    const res = await fetch('/api/documents', { method: 'DELETE' });
+    if (res.ok) {
+      await loadDocumentList();
+      document.getElementById('answerCard').style.display = 'none';
+      document.getElementById('sourcesContainer').style.display = 'none';
+      document.getElementById('metricsBar').style.display = 'none';
+    }
+  } catch (e) {
+    alert('Error: ' + e.message);
+  }
+}
+
+async function askQuestion() {
+  const question = document.getElementById('questionInput').value.trim();
+  if (!question) {
+    alert('Please enter a question.');
+    return;
+  }
+
+  const btn = document.getElementById('askBtn');
+  const answerCard = document.getElementById('answerCard');
+  const answerContent = document.getElementById('answerContent');
+  const sourcesContainer = document.getElementById('sourcesContainer');
+  const sourcesList = document.getElementById('sourcesList');
+  const metricsBar = document.getElementById('metricsBar');
+
+  btn.disabled = true;
+  btn.innerHTML = '<span>Retrieving & Reasoning...</span>';
+
+  const topK = parseInt(document.getElementById('topKSlider').value, 10);
+  const minScore = parseInt(document.getElementById('minScoreSlider').value, 10) / 100.0;
+  const hybridWeight = parseInt(document.getElementById('hybridSlider').value, 10) / 100.0;
+
+  try {
+    const res = await fetch('/api/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, topK, minScore, hybridWeight })
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      answerCard.style.display = 'block';
+      answerContent.innerHTML = `<span style="color:var(--danger)">Error: ${escapeHtml(data.error || 'Failed to answer')}</span>`;
+      sourcesContainer.style.display = 'none';
+      metricsBar.style.display = 'none';
+      return;
+    }
+
+    // Render Metrics
+    if (data.metrics) {
+      document.getElementById('mTotal').innerText = data.metrics.totalLatencyMs + ' ms';
+      document.getElementById('mRetrieval').innerText = data.metrics.retrievalLatencyMs + ' ms';
+      document.getElementById('mGen').innerText = data.metrics.generationLatencyMs + ' ms';
+      document.getElementById('mChunks').innerText = data.metrics.retrievedChunkCount;
+      const scorePct = data.metrics.topSimilarityScore ? Math.round(data.metrics.topSimilarityScore * 100) : 0;
+      document.getElementById('mScore').innerText = scorePct + '%';
+      metricsBar.style.display = 'flex';
+    }
+
+    // Render Grounded Answer with interactive citation links
+    answerCard.style.display = 'block';
+    answerContent.innerHTML = formatMarkdownAnswer(data.answer);
+
+    // Render Sources
+    if (data.sources && data.sources.length > 0) {
+      sourcesContainer.style.display = 'block';
+      document.getElementById('sourceCountBadge').innerText = data.sources.length + ' passages';
+      sourcesList.innerHTML = data.sources.map((s, idx) => {
+        const citationNum = idx + 1;
+        const pageTag = s.pageNumber ? `<span class="source-badge">Page ${s.pageNumber}</span>` : '';
+        const sectionTag = s.section ? `<span class="source-badge">${escapeHtml(s.section)}</span>` : '';
+        const scorePct = s.similarityScore ? Math.round(s.similarityScore * 100) : null;
+        const scoreTag = scorePct ? `<span class="score-badge">${scorePct}% Match</span>` : '';
+
+        return `
+          <div class="source-card" id="source-${citationNum}">
+            <div class="source-head">
+              <div class="source-title">
+                <span class="citation-tag">[${citationNum}]</span>
+                <span>${escapeHtml(s.fileName)}</span>
+                ${sectionTag}
+                ${pageTag}
+              </div>
+              <div>${scoreTag}</div>
+            </div>
+            <div class="source-excerpt">${escapeHtml(s.excerpt)}</div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      sourcesContainer.style.display = 'none';
+    }
+
+  } catch (e) {
+    answerCard.style.display = 'block';
+    answerContent.innerHTML = `<span style="color:var(--danger)">Request failed: ${escapeHtml(e.message)}</span>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<span>Ask Gemini</span><svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`;
+  }
+}
+
+function highlightSource(citationNum) {
+  const el = document.getElementById('source-' + citationNum);
+  if (el) {
+    document.querySelectorAll('.source-card').forEach(c => c.classList.remove('highlight'));
+    el.classList.add('highlight');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function formatMarkdownAnswer(text) {
+  if (!text) return 'No answer returned.';
+  let html = escapeHtml(text);
+
+  // Bold **text**
+  html = html.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+  // Inline code `code`
+  html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+
+  // Citations [1], [2], [1][2], [1, 2]
+  html = html.replace(/\[(\d+)\]/g, '<span class="citation-tag" onclick="highlightSource($1)">[$1]</span>');
+
+  // Bullet points
+  html = html.replace(/^\*\s+(.*)$/gm, '<li>$1</li>');
+  html = html.replace(/^\-\s+(.*)$/gm, '<li>$1</li>');
+  html = html.replace(/(<li>.*<\/li>)/s, '<ul style="margin:8px 0; padding-left:22px;">$1</ul>');
+
+  // Line breaks
+  html = html.replace(/\n\n/g, '<br><br>');
+
+  return html;
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function escapeJsString(s) {
+  return String(s || '').replace(/['\\]/g, '\\$&');
+}
+</script>
+</body>
+</html>
